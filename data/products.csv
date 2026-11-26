@@ -1,0 +1,13 @@
+product_id,name,category,price,currency,stock,note
+P101,Wireless Mouse,Accessories,1299.0,INR,42,
+P102,Mechanical Keyboard,Accessories,4999.0,INR,0,out of stock
+P103,USB-C Hub,Accessories,2499.0,INR,15,
+P104,Laptop Stand,Accessories,1799.0,INR,27,
+P105,Bluetooth Speaker,Audio,2999.0,INR,3,low stock
+P106,27-inch Monitor,Displays,15999.0,INR,9,
+P107,Noise-Cancelling Earbuds,Audio,3999.0,INR,60,
+P108,External SSD 1TB,Storage,8499.0,INR,18,
+P109,Wireless Charger,Accessories,1499.0,INR,0,out of stock
+P110,Laptop Backpack,Bags,2199.0,INR,35,
+P502,HD Webcam,Video,3499.0,INR,8,temporary failure x2 then succeeds
+P503,Gaming Headset,Audio,5999.0,INR,5,always fails temporarily

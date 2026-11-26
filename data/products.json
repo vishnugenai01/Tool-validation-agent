@@ -1,0 +1,98 @@
+{
+  "currency": "INR",
+  "failure_simulation": {
+    "P502": 2,
+    "P503": "always"
+  },
+  "products": [
+    {
+      "product_id": "P101",
+      "name": "Wireless Mouse",
+      "category": "Accessories",
+      "price": 1299.0,
+      "stock": 42
+    },
+    {
+      "product_id": "P102",
+      "name": "Mechanical Keyboard",
+      "category": "Accessories",
+      "price": 4999.0,
+      "stock": 0,
+      "note": "out of stock"
+    },
+    {
+      "product_id": "P103",
+      "name": "USB-C Hub",
+      "category": "Accessories",
+      "price": 2499.0,
+      "stock": 15
+    },
+    {
+      "product_id": "P104",
+      "name": "Laptop Stand",
+      "category": "Accessories",
+      "price": 1799.0,
+      "stock": 27
+    },
+    {
+      "product_id": "P105",
+      "name": "Bluetooth Speaker",
+      "category": "Audio",
+      "price": 2999.0,
+      "stock": 3,
+      "note": "low stock"
+    },
+    {
+      "product_id": "P106",
+      "name": "27-inch Monitor",
+      "category": "Displays",
+      "price": 15999.0,
+      "stock": 9
+    },
+    {
+      "product_id": "P107",
+      "name": "Noise-Cancelling Earbuds",
+      "category": "Audio",
+      "price": 3999.0,
+      "stock": 60
+    },
+    {
+      "product_id": "P108",
+      "name": "External SSD 1TB",
+      "category": "Storage",
+      "price": 8499.0,
+      "stock": 18
+    },
+    {
+      "product_id": "P109",
+      "name": "Wireless Charger",
+      "category": "Accessories",
+      "price": 1499.0,
+      "stock": 0,
+      "note": "out of stock"
+    },
+    {
+      "product_id": "P110",
+      "name": "Laptop Backpack",
+      "category": "Bags",
+      "price": 2199.0,
+      "stock": 35
+    },
+    {
+      "product_id": "P502",
+      "name": "HD Webcam",
+      "category": "Video",
+      "price": 3499.0,
+      "stock": 8,
+      "note": "temporary failure x2 then succeeds"
+    },
+    {
+      "product_id": "P503",
+      "name": "Gaming Headset",
+      "category": "Audio",
+      "price": 5999.0,
+      "stock": 5,
+      "note": "always fails temporarily"
+    }
+  ]
+}

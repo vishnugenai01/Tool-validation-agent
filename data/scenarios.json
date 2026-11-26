@@ -1,0 +1,358 @@
+{
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Main acceptance flow",
+      "covers": [
+        "Show product P101",
+        "Is it available?",
+        "How much for five units?",
+        "Change quantity to three",
+        "Check product P999"
+      ],
+      "turns": [
+        {
+          "user": "Show product P101",
+          "expect_contains": [
+            "Wireless Mouse",
+            "1,299.00"
+          ]
+        },
+        {
+          "user": "Is it available?",
+          "expect_contains": [
+            "P101",
+            "42 units"
+          ]
+        },
+        {
+          "user": "How much for five units?",
+          "expect_contains": [
+            "6,495.00"
+          ]
+        },
+        {
+          "user": "Change quantity to three",
+          "expect_contains": [
+            "3,897.00",
+            "Updated quantity to 3"
+          ]
+        },
+        {
+          "user": "Check product P999",
+          "expect_contains": [
+            "couldn't find"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Out-of-stock product uses context",
+      "covers": [
+        "Is it available?"
+      ],
+      "turns": [
+        {
+          "user": "Show product P102",
+          "expect_contains": [
+            "Mechanical Keyboard"
+          ]
+        },
+        {
+          "user": "Is it available?",
+          "expect_contains": [
+            "out of stock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Direct inventory query",
+      "covers": [
+        "Is it available?"
+      ],
+      "turns": [
+        {
+          "user": "Check inventory for P109",
+          "expect_contains": [
+            "out of stock"
+          ]
+        },
+        {
+          "user": "Check inventory for P103",
+          "expect_contains": [
+            "15 units"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Price with numeric quantity and low stock product",
+      "covers": [
+        "How much for five units?"
+      ],
+      "turns": [
+        {
+          "user": "Calculate price for 10 units of P105",
+          "expect_contains": [
+            "29,990.00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Quantity update changes product context",
+      "covers": [
+        "Change quantity to three"
+      ],
+      "turns": [
+        {
+          "user": "Show product P104",
+          "expect_contains": [
+            "Laptop Stand"
+          ]
+        },
+        {
+          "user": "How much for five units?",
+          "expect_contains": [
+            "8,995.00"
+          ]
+        },
+        {
+          "user": "Change quantity to three",
+          "expect_contains": [
+            "5,397.00"
+          ]
+        },
+        {
+          "user": "Show product P106",
+          "expect_contains": [
+            "27-inch Monitor"
+          ]
+        },
+        {
+          "user": "How much for 2 units?",
+          "expect_contains": [
+            "31,998.00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Missing quantity is collected across turns",
+      "covers": [
+        "Collect missing information across turns"
+      ],
+      "turns": [
+        {
+          "user": "Show product P101",
+          "expect_contains": [
+            "Wireless Mouse"
+          ]
+        },
+        {
+          "user": "How much would it cost?",
+          "expect_contains": [
+            "How many"
+          ]
+        },
+        {
+          "user": "5",
+          "expect_contains": [
+            "6,495.00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Missing product is collected across turns",
+      "covers": [
+        "Collect missing information across turns"
+      ],
+      "turns": [
+        {
+          "user": "Is it available?",
+          "expect_contains": [
+            "Which product"
+          ]
+        },
+        {
+          "user": "P103",
+          "expect_contains": [
+            "15 units"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Missing product and quantity, both asked in order",
+      "covers": [
+        "Collect missing information across turns"
+      ],
+      "turns": [
+        {
+          "user": "How much for five units?",
+          "expect_contains": [
+            "Which product"
+          ]
+        },
+        {
+          "user": "P101",
+          "expect_contains": [
+            "6,495.00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Nonexistent products are permanent failures",
+      "covers": [
+        "Check product P999"
+      ],
+      "turns": [
+        {
+          "user": "Check product P999",
+          "expect_contains": [
+            "couldn't find"
+          ]
+        },
+        {
+          "user": "Show product P404",
+          "expect_contains": [
+            "couldn't find"
+          ]
+        },
+        {
+          "user": "Is it available?",
+          "expect_contains": [
+            "Which product"
+          ]
+        }
+      ],
+      "expect_tool_calls": {}
+    },
+    {
+      "id": "S10",
+      "title": "Invalid quantity is rejected",
+      "covers": [
+        "Validate tool responses before answering"
+      ],
+      "turns": [
+        {
+          "user": "Show product P101",
+          "expect_contains": [
+            "Wireless Mouse"
+          ]
+        },
+        {
+          "user": "How much for 0 units?",
+          "expect_contains": [
+            "positive whole number"
+          ]
+        },
+        {
+          "user": "4",
+          "expect_contains": [
+            "5,196.00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Temporary failure recovers within retry limit",
+      "covers": [
+        "Tool encounters a temporary failure"
+      ],
+      "turns": [
+        {
+          "user": "Check product P502",
+          "expect_contains": [
+            "HD Webcam",
+            "3,499.00"
+          ]
+        }
+      ],
+      "expect_tool_calls": {
+        "get_product_details|P502": 3
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Temporary failure on inventory recovers",
+      "covers": [
+        "Tool encounters a temporary failure"
+      ],
+      "turns": [
+        {
+          "user": "Check inventory for P502",
+          "expect_contains": [
+            "8 units"
+          ]
+        }
+      ],
+      "expect_tool_calls": {
+        "check_inventory|P502": 3
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Retries exhausted, graceful termination",
+      "covers": [
+        "Tool encounters a temporary failure"
+      ],
+      "turns": [
+        {
+          "user": "Check product P503",
+          "expect_contains": [
+            "temporarily unavailable"
+          ]
+        }
+      ],
+      "expect_tool_calls": {
+        "get_product_details|P503": 4
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Exhausted retries on price calculation",
+      "covers": [
+        "Tool encounters a temporary failure"
+      ],
+      "turns": [
+        {
+          "user": "How much for three units of P503",
+          "expect_contains": [
+            "temporarily unavailable"
+          ]
+        }
+      ],
+      "expect_tool_calls": {
+        "calculate_price|P503": 4
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Unrelated input gets help message",
+      "covers": [
+        "Identify intent using LLM structured output"
+      ],
+      "turns": [
+        {
+          "user": "Tell me a joke about cats",
+          "expect_contains": [
+            "I can show product details"
+          ]
+        }
+      ]
+    }
+  ]
+}
